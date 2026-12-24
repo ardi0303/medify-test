@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\MasterItemsController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -31,3 +33,15 @@ Route::get('/master-items/delete/{id}', [App\Http\Controllers\MasterItemsControl
 
 
 Route::get('/master-items/update-random-data', [App\Http\Controllers\MasterItemsController::class, 'updateRandomData']);
+
+
+Route::get('/categories', [CategoryController::class, 'index']);
+Route::get('/categories/search', [CategoryController::class, 'search']);
+Route::get('/categories/form/{method}/{id?}', [CategoryController::class, 'formView']);
+Route::post('/categories/form/{method}/{id?}', [CategoryController::class, 'formSubmit']);
+Route::get('/categories/view/{id}', [CategoryController::class, 'singleView']);
+Route::get('/categories/delete/{id}', [CategoryController::class, 'delete']);
+Route::get('/categories/print/{id}', [CategoryController::class, 'printPdf'])->name('categories.print');
+
+Route::get('/master-items/export-excel', [MasterItemsController::class, 'exportExcel'])
+    ->name('master-items.export-excel');
